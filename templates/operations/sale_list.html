@@ -1,0 +1,54 @@
+{% load static %}
+{% include 'includes/header.html' %}
+
+<body class="bg-gray-50 text-gray-800">
+  <div class="container mx-auto py-8">
+    <h1 class="text-3xl font-bold mb-6 text-indigo-600">Sales List</h1>
+
+    <div class="mb-4">
+        <a href="{% url 'salelist_add' %}" class="bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600">
+            Add New Sale
+        </a>
+    </div>
+
+    <!-- Search / filter -->
+    <form method="GET" class="flex flex-wrap gap-4 mb-6">
+      <input type="text" name="q" placeholder="Search by product or customer..."
+             value="{{ request.GET.q }}"
+             class="border border-gray-300 rounded p-2 flex-grow focus:ring-2 focus:ring-indigo-400">
+      <button type="submit" class="bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600">Filter</button>
+    </form>
+
+    <!-- Sales Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white rounded-lg shadow">
+        <thead class="bg-indigo-500 text-white">
+          <tr>
+            <th class="px-4 py-2 text-left">Product</th>
+            <th class="px-4 py-2 text-left">Customer</th>
+            <th class="px-4 py-2 text-left">Quantity</th>
+            <th class="px-4 py-2 text-left">Selling Price</th>
+            <th class="px-4 py-2 text-left">Total Amount</th>
+            <th class="px-4 py-2 text-left">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sale in sales %}
+          <tr class="border-b hover:bg-gray-100">
+            <td class="px-4 py-2">{{ sale.product.name }}</td>
+            <td class="px-4 py-2">{{ sale.quantity }}</td>
+            <td class="px-4 py-2">₹{{ sale.selling_price }}</td>
+            <td class="px-4 py-2 font-semibold">₹{{ sale.total_amount }}</td>
+            <td class="px-4 py-2">{{ sale.sale_date|date:"d M Y H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-4 text-gray-500">No sales found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

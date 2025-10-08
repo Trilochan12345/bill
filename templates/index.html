@@ -1,0 +1,150 @@
+{% include 'includes/header.html' %}
+
+
+
+    <!-- Main area -->
+    <div class="flex-1 flex flex-col">
+      <!-- Topbar -->
+      <header class="flex items-center justify-between bg-white p-3 border-b shadow-sm">
+        <div class="flex items-center gap-3">
+          <button id="menuBtn" class="md:hidden p-2 rounded hover:bg-gray-100">
+            <!-- hamburger -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <h1 class="text-xl font-semibold">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-3">
+            <div class="text-sm text-gray-600">Notifications</div>
+            <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">U</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="p-6 overflow-auto hide-scrollbar">
+        <!-- stats -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white p-4 rounded shadow-sm">
+            <div class="text-xs text-gray-500">Total Users</div>
+            <div class="text-2xl font-bold">12,482</div>
+            <div class="text-sm text-green-600">+4.5% vs last week</div>
+          </div>
+
+          <div class="bg-white p-4 rounded shadow-sm">
+            <div class="text-xs text-gray-500">Monthly Revenue</div>
+            <div class="text-2xl font-bold">₹ 1,24,320</div>
+            <div class="text-sm text-red-600">-1.2% vs last month</div>
+          </div>
+
+          <div class="bg-white p-4 rounded shadow-sm">
+            <div class="text-xs text-gray-500">Open Tickets</div>
+            <div class="text-2xl font-bold">86</div>
+            <div class="text-sm text-gray-600">SLA 24h</div>
+          </div>
+        </section>
+
+        <!-- charts & table -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white p-4 rounded shadow-sm">
+            <h2 class="font-semibold mb-3">Visitors (last 30 days)</h2>
+            <canvas id="lineChart" height="120"></canvas>
+          </div>
+
+          <div class="bg-white p-4 rounded shadow-sm">
+            <h2 class="font-semibold mb-3">Quick Actions</h2>
+            <div class="flex flex-col gap-2">
+              <button class="p-2 rounded bg-indigo-600 text-white">Create user</button>
+              <button class="p-2 rounded border">Export CSV</button>
+              <button class="p-2 rounded border">Run Report</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- recent orders table -->
+        <section class="mt-6 bg-white p-4 rounded shadow-sm">
+          <h2 class="font-semibold mb-3">Recent Orders</h2>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+              <thead class="text-left text-xs text-gray-500 uppercase">
+                <tr>
+                  <th class="p-2">Order</th>
+                  <th class="p-2">Customer</th>
+                  <th class="p-2">Amount</th>
+                  <th class="p-2">Status</th>
+                  <th class="p-2">Date</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable">
+                <!-- sample rows -->
+                <tr class="border-t">
+                  <td class="p-2">#1023</td>
+                  <td class="p-2">Rahul</td>
+                  <td class="p-2">₹ 1,299</td>
+                  <td class="p-2"><span class="inline-block px-2 py-1 text-xs bg-green-100 text-green-700 rounded">Completed</span></td>
+                  <td class="p-2">2025-10-05</td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-2">#1022</td>
+                  <td class="p-2">Meera</td>
+                  <td class="p-2">₹ 3,499</td>
+                  <td class="p-2"><span class="inline-block px-2 py-1 text-xs bg-yellow-100 text-yellow-700 rounded">Pending</span></td>
+                  <td class="p-2">2025-10-04</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- simple form -->
+        <section class="mt-6 bg-white p-4 rounded shadow-sm">
+          <h2 class="font-semibold mb-3">Create Product</h2>
+          <form id="productForm" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input name="name" placeholder="Product name" class="p-2 border rounded md:col-span-2" />
+            <input name="price" placeholder="Price" class="p-2 border rounded" />
+            <textarea name="desc" placeholder="Short description" class="p-2 border rounded md:col-span-3"></textarea>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Save</button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+
+      <footer class="p-3 text-sm text-gray-500 border-t bg-white">Made with ♥ — Admin Panel Template</footer>
+    </div>
+  </div>
+
+  <script>
+    // small UI scripts
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn?.addEventListener('click', ()=>{
+      sidebar.classList.toggle('hidden');
+    });
+
+    // Chart demo
+    const ctx = document.getElementById('lineChart');
+    if (ctx) {
+      const labels = Array.from({length: 30}, (_,i) => `Day ${i+1}`);
+      const data = labels.map(()=> Math.floor(Math.random()*200)+50);
+      new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Visitors', data, fill: true, tension: 0.3 }] },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // Basic form handling (demo)
+    document.getElementById('productForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Product saved (demo). Implement API call to persist data.');
+    });
+  </script>
+</body>
+</html>

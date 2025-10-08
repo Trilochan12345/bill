@@ -1,0 +1,58 @@
+{% load static %}
+{% include 'includes/header.html' %}
+
+<body class="bg-gray-50 text-gray-800">
+  <div class="container mx-auto py-8">
+    <h1 class="text-3xl font-bold mb-6 text-indigo-600">Store Products</h1>
+
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-indigo-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Supplier</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cost Price (₹)</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Selling Price (₹)</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock Quantity</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          {% for product in products %}
+<tr>
+    <td class="px-6 py-4 whitespace-nowrap">{{ product.name }}</td>
+    <td class="px-6 py-4 whitespace-nowrap">{{ product.category.name }}</td>
+    <td class="px-6 py-4 whitespace-nowrap">{{ product.supplier.name }}</td>
+    <td class="px-6 py-4 whitespace-nowrap">₹{{ product.cost_price }}</td>
+    <td class="px-6 py-4 whitespace-nowrap">₹{{ product.selling_price }}</td>
+
+    <!-- Quantity with + / - buttons -->
+    <td class="px-6 py-4 whitespace-nowrap flex items-center space-x-2">
+        <form method="POST" action="{% url 'update_product_quantity' product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="decrease">
+            <button type="submit" class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600">-</button>
+        </form>
+
+        <span>{{ product.quantity }}</span>
+
+        <form method="POST" action="{% url 'update_product_quantity' product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="increase">
+            <button type="submit" class="bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600">+</button>
+        </form>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="text-center text-gray-500 py-4">No products found.</td>
+</tr>
+{% endfor %}
+
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

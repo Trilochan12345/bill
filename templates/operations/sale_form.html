@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Sale</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4 text-indigo-600">Add Sale</h2>
+
+    <!-- Messages -->
+    {% if messages %}
+        <div class="mb-4 space-y-2">
+            {% for message in messages %}
+                <div class="px-4 py-2 rounded {{ message.tags|default:'bg-green-100 text-green-700 border border-green-400' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Sale Form -->
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- Product -->
+        <div>
+            <label class="block mb-1 font-semibold">Product</label>
+            
+        </div>
+
+        <!-- Current Stock (read-only) -->
+        <div>
+            <label class="block mb-1 font-semibold">Current Stock</label>
+            
+        </div>
+
+        <!-- Quantity -->
+        <div>
+            <label class="block mb-1 font-semibold">Quantity</label>
+            
+        </div>
+
+        <!-- Selling Price -->
+        <div>
+            <label class="block mb-1 font-semibold">Selling Price</label>
+            
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Add Sale
+        </button>
+    </form>
+
+    <!-- Back link -->
+    <a href="{% url 'salelist' %}" class="mt-4 inline-block text-indigo-600 hover:underline">
+        Back to Sale List
+    </a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const productSelect = document.querySelector('#id_product');
+    const currentStock = document.querySelector('#id_current_stock');
+
+    productSelect.addEventListener('change', function() {
+        const productId = this.value;
+        if (!productId) return;
+
+        fetch(`/api/get-stock/${productId}/`)  // API endpoint to get stock
+            .then(res => res.json())
+            .then(data => {
+                currentStock.value = data.quantity;
+            });
+    });
+});
+</script>
+
+</body>
+</html>

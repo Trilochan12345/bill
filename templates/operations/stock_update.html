@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Stock</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+<div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">Update Stock</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-4 px-4 py-2 bg-green-100 text-green-700 border border-green-400 rounded">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block font-semibold mb-1">Product</label>
+            <input type="text" value="{{ object.product.name }}" disabled class="border border-gray-300 rounded p-2 w-full">
+        </div>
+
+        <div>
+            <label class="block font-semibold mb-1">Warehouse ID</label>
+            <input type="text" value="{{ object.warehouse_id }}" disabled class="border border-gray-300 rounded p-2 w-full">
+        </div>
+
+        <div>
+            <label class="block font-semibold mb-1">Quantity</label>
+            {{ form.quantity }}
+        </div>
+
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Update Stock</button>
+    </form>
+
+    <a href="{% url 'stock_list' %}" class="mt-4 inline-block text-blue-600 hover:underline">Back to Stock List</a>
+</div>
+
+</body>
+</html>
